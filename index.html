@@ -4,20 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CCB</title>
-<meta name="theme-color" content="#F5F1E6">
+<meta name="theme-color" content="#428bb9">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CCB">
 
 <style>
-:root{--bg:#F5F1E6;--panel:#fff;--raised:#F0EAD6;--line:#E4DFD0;--yellow:#F2B705;--yellow-dim:#C99A08;--gold:#B8860B;--badge:#FBF0CE;--text:#2B2B26;--dim:#8A8271;--green:#4CAF7D;color-scheme:light;
+:root{--bg:#f3f3f3;--panel:#fff;--raised:#f4f6f8;--line:#e2e5e9;--yellow:#4a97c6;--yellow-dim:#2f78a8;--gold:#2f78a8;--badge:#e3eef7;--text:#27323c;--dim:#7b8794;--green:#3b9a5c;--navy:#2c6a98;--gold2:#c39a3b;--bar:#428bb9;
+--pb1:#dceaf5;--pc1:#2f78a8;--pb2:#f8e3d6;--pc2:#c0643a;--pb3:#dcefe6;--pc3:#3a8f6b;--pb4:#dde8f3;--pc4:#3c6fa0;--pb5:#f7ecd2;--pc5:#b8892b;color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E1C17;--panel:#2A2720;--raised:#343026;--line:#413C30;--badge:#4A3F18;--text:#F1ECDD;--dim:#A39B87;--gold:#E3B341;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1E1C17;--panel:#2A2720;--raised:#343026;--line:#413C30;--badge:#4A3F18;--text:#F1ECDD;--dim:#A39B87;--gold:#E3B341;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16191d;--panel:#1f242a;--raised:#2a3036;--line:#333b43;--badge:#1d3446;--text:#e7edf2;--dim:#93a0ab;--gold:#6bb2e0;--navy:#8cc4ea;--gold2:#e0b84e;--bar:#285a80;--pb1:#203a4d;--pc1:#6bb2e0;--pb2:#4a2f22;--pc2:#e08a5d;--pb3:#1f3d33;--pc3:#5cc29a;--pb4:#22364a;--pc4:#7aa8d8;--pb5:#473a1d;--pc5:#e0b04a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16191d;--panel:#1f242a;--raised:#2a3036;--line:#333b43;--badge:#1d3446;--text:#e7edf2;--dim:#93a0ab;--gold:#6bb2e0;--navy:#8cc4ea;--gold2:#e0b84e;--bar:#285a80;--pb1:#203a4d;--pc1:#6bb2e0;--pb2:#4a2f22;--pc2:#e08a5d;--pb3:#1f3d33;--pc3:#5cc29a;--pb4:#22364a;--pc4:#7aa8d8;--pb5:#473a1d;--pc5:#e0b04a;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 #app{max-width:420px;margin:0 auto;min-height:100vh;padding:0 18px 28px}
@@ -34,13 +35,14 @@ h2{font-size:18px;margin:0;font-weight:700}
 .icon-badge{width:42px;height:42px;border-radius:13px;background:var(--badge);display:flex;align-items:center;justify-content:center;color:var(--gold)}
 .icon-badge svg{width:24px;height:24px}
 /* menu de entrada: os botões preenchem a tela inteira */
-#app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+#app{min-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-bottom:14px;display:flex;flex-direction:column}
 #menu.on{display:flex;flex-direction:column;flex:1;min-height:0}
 .entry-grid{flex:1;gap:12px;padding:8px 0 12px;grid-template-rows:repeat(5,minmax(64px,1fr))}
 .entry-btn{aspect-ratio:auto;height:auto;min-height:64px;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 14px;text-align:left;font-size:clamp(14px,4.2vw,18px);line-height:1.2;border-radius:20px}
 .entry-btn:last-child:nth-child(odd){grid-column:1 / -1}
 .icon-badge{width:46px;height:46px;flex:0 0 46px;border-radius:14px}
 .icon-badge svg{width:27px;height:27px}
+@media (max-height:720px){header{padding:14px 2px 8px}.entry-grid{gap:9px;padding:4px 0 8px;grid-template-rows:repeat(5,minmax(46px,1fr))}.entry-btn{min-height:46px;font-size:13.5px;padding:0 10px;gap:8px;border-radius:14px}.icon-badge{width:36px;height:36px;flex:0 0 36px;border-radius:11px}.icon-badge svg{width:21px;height:21px}}
 .top-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .back-btn{width:38px;height:38px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .field{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
@@ -63,8 +65,8 @@ h2{font-size:18px;margin:0;font-weight:700}
 .acts{display:flex;gap:10px}
 .btn{flex:1;padding:15px;border-radius:16px;border:none;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-align:center;text-decoration:none;transition:transform .12s}
 .btn:active{transform:scale(.97)}
-.btn.main{background:linear-gradient(155deg,var(--yellow),var(--yellow-dim));color:#181300}
-.btn.wa{background:var(--green);color:#06210f}
+.btn.main{background:linear-gradient(155deg,var(--yellow),var(--yellow-dim));color:#fff}
+.btn.wa{background:var(--green);color:#fff}
 .btn.ghost{background:var(--panel);color:var(--text);border:1px solid var(--line);flex:0 0 auto;padding:15px 18px}
 #app{display:flex;flex-direction:column}
 .foot{text-align:center;font-size:12px;color:var(--dim);padding:4px 0 8px;margin-top:22px}
@@ -77,13 +79,38 @@ h2{font-size:18px;margin:0;font-weight:700}
 .box-h{padding:12px 14px 8px;font-weight:800;font-size:15px;text-align:center;border-bottom:1px solid var(--line)}
 .empty{padding:14px;font-size:13px;color:var(--dim)}
 .ok{text-align:center;font-size:13px;color:var(--dim);min-height:18px;margin-top:10px}
+
+/* ===== tema do SCF: barra azul, fundo cinza, cartões brancos, títulos com serifa ===== */
+html{background:linear-gradient(var(--bar),var(--bar)) top/100% calc(58px + env(safe-area-inset-top,0px)) no-repeat,var(--bg)}
+body{background:transparent}
+header{padding:0 0 6px}
+.brand-line{height:58px;margin:0 -18px;padding:0 18px;gap:10px}
+.brand-dash{width:4px;height:22px;background:#e6c46d;border-radius:2px}
+.brand{color:#fff;font-size:18px;font-weight:800;letter-spacing:.04em}
+#today{display:none!important}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.15;margin:0;color:var(--navy);font-weight:700}
+h1 .gold{color:var(--gold2)}
+h2{font-family:Georgia,'Times New Roman',serif;color:var(--navy)}
+.box-h{color:var(--navy)}
+.stamp{flex:0 0 auto;font:700 12px ui-monospace,Menlo,Consolas,monospace;color:#b8923a;border:1.5px solid #cfae62;border-radius:8px;padding:5px 9px;text-align:center;transform:rotate(-2.5deg);background:rgba(255,255,255,.45);letter-spacing:.05em}
+.stamp small{display:block;font-size:8.5px;letter-spacing:.16em;color:#c9a95a}
+.entry-btn{border-radius:14px;box-shadow:0 1px 3px rgba(20,40,60,.07);color:var(--text)}
+.icon-badge{border-radius:50%}
+.entry-btn:nth-child(5n+1) .icon-badge{background:var(--pb1);color:var(--pc1)}
+.entry-btn:nth-child(5n+2) .icon-badge{background:var(--pb2);color:var(--pc2)}
+.entry-btn:nth-child(5n+3) .icon-badge{background:var(--pb3);color:var(--pc3)}
+.entry-btn:nth-child(5n+4) .icon-badge{background:var(--pb4);color:var(--pc4)}
+.entry-btn:nth-child(5n+5) .icon-badge{background:var(--pb5);color:var(--pc5)}
+.sum{border:1px solid var(--line)}
+.foot{color:var(--dim)}
 </style>
 </head>
 <body>
 <div id="app">
 <header>
   <div class="brand-line"><div class="brand-dash"></div><div class="brand">CCB</div><div class="brand" id="today" style="color:var(--dim);font-weight:600;margin-left:6px"></div></div>
-  <h1>Relatório Musical</h1>
+  <div class="hrow"><h1>Relatório <span class="gold">Musical</span></h1><div class="stamp" id="stamp"></div></div>
 </header>
 
 <div class="screen on" id="menu">
@@ -156,7 +183,7 @@ function prevHTML(){
 function build(){$('inst').innerHTML=(EV.box||EV.bat||EV.ceia)?'<div class="box-h">Músicos</div>':'';INST.forEach(function(n){$('inst').appendChild(row(n,n))});var en=EV.ens,bt=EV.bat||EV.ceia;$('inst').appendChild(row('Organistas','__org','org'));$('bat').innerHTML=bt?'<div class="box-h">'+(EV.ceia?'Santa Ceia':'Batismo')+dtTxt()+'</div>':'';if(bt)(EV.ceia?EXTRA_CEIA.slice(0,2):EXTRA_BAT.slice(0,2)).forEach(function(x){$('bat').appendChild(row(x[0],x[1]))});$('bat').style.display=bt?'block':'none';$('ant').firstElementChild.textContent=EV.ceia?'Data da Santa Ceia anterior':'Data do batismo anterior';$('min').innerHTML='<div class="box-h">Ministério</div>';if(EV.box)(EV.gemb?GEMB:EXTRA.slice(2,9)).forEach(function(x){$('min').appendChild(row(x[0],x[1]))});$('min').style.display=EV.box?'block':'none';$('rec').innerHTML='<div class="box-h">Recitativo</div>';if(EV.rec)REC.forEach(function(x){$('rec').appendChild(row(x[0],x[1]))});$('rec').style.display=EV.rec?'block':'none';$('cant').innerHTML='<div class="box-h">Cantores</div>';if(EV.cant)EXTRA.slice(0,2).forEach(function(x){$('cant').appendChild(row(x[0],x[1]))});$('cant').style.display=EV.cant?'block':'none';$('gem').innerHTML='<div class="box-h">GEM</div>';if(EV.gem)[['Alunos da (Central)','__alun'],['Instrutores da (Central)','__instr']].forEach(function(x){$('gem').appendChild(row(x[0],x[1]))});$('gem').style.display=EV.gem?'block':'none';$('ant').style.display='none';$('pbox').style.display=(EV.bat||EV.ceia)?'block':'none';if(EV.bat||EV.ceia)$('pbox').innerHTML=prevHTML();$('dt2').value=d2v()}
 var tpl=$('open-rel').cloneNode(true);var gridM=$('open-rel').parentNode;gridM.removeChild($('open-rel'));
 EVS.forEach(function(e){var b=tpl.cloneNode(true);b.removeAttribute('id');b.dataset.ev=e.k;b.querySelector('span').textContent=e.t;gridM.appendChild(b)});
-var ft=document.createElement('div');ft.className='foot';ft.innerHTML='© Copyright RRM/2026<br><span style="font-size:10px;opacity:.7">v19</span>';$('app').appendChild(ft);
+var ft=document.createElement('div');ft.className='foot';ft.innerHTML='© Copyright RRM/2026<br><span style="font-size:10px;opacity:.7">v21</span>';$('app').appendChild(ft);
 document.querySelectorAll('[data-ev]').forEach(function(b){b.onclick=function(){EV=EVS.filter(function(e){return e.k===b.dataset.ev})[0];loadCnt();$('rtitle').textContent=EV.t;build();render();listSv();autoPrev();history.pushState({s:'rel'},'');show('rel')}});
 $('back').onclick=function(){if(history.state&&history.state.s==='rel')history.back();else show('menu')};
 window.addEventListener('popstate',function(){if($('rel').classList.contains('on'))show('menu')});
@@ -397,6 +424,7 @@ $('instbtn').onclick=function(){
   if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;iw.style.display='none'});return}
   $('insthelp').textContent=isIOS?'No iPhone: toque em Compartilhar (o quadrado com a seta) e depois em “Adicionar à Tela de Início”.':'Toque nos três pontinhos do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”.';
 };
+(function(){var d=new Date(),q=function(n){return (n<10?'0':'')+n};$('stamp').innerHTML='<small>HOJE</small>'+q(d.getDate())+'/'+q(d.getMonth()+1)+'/'+d.getFullYear()})();
 </script>
 </body>
 </html>
