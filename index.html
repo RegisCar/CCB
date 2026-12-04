@@ -33,6 +33,11 @@ h2{font-size:18px;margin:0;font-weight:700}
 .entry-btn:active{transform:scale(.96)}
 .icon-badge{width:42px;height:42px;border-radius:13px;background:var(--badge);display:flex;align-items:center;justify-content:center;color:var(--gold)}
 .icon-badge svg{width:24px;height:24px}
+/* botões do menu: cabem na tela sem rolagem */
+.entry-grid{gap:10px;padding:6px 0 10px}
+.entry-btn{aspect-ratio:auto;height:clamp(54px,calc((100vh - 330px)/5),84px);height:clamp(54px,calc((100dvh - 330px)/5),84px);flex-direction:row;justify-content:flex-start;gap:10px;padding:0 12px;text-align:left;font-size:12.5px;line-height:1.2;border-radius:16px}
+.icon-badge{width:36px;height:36px;flex:0 0 36px;border-radius:11px}
+.icon-badge svg{width:21px;height:21px}
 .top-row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .back-btn{width:38px;height:38px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .field{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
@@ -146,18 +151,12 @@ function prevHTML(){
   function r(x,y){return '<div class="row"><span class="nm">'+x+'</span><b style="font-size:17px">'+y+'</b></div>'}
   return h+(EV.ceia?r('Irmãs',am)+r('Irmãos',ai):r('Irmãos',ai)+r('Irmãs',am))+r('Total de almas',ai+am)}
 function build(){$('inst').innerHTML=(EV.box||EV.bat||EV.ceia)?'<div class="box-h">Músicos</div>':'';INST.forEach(function(n){$('inst').appendChild(row(n,n))});var en=EV.ens,bt=EV.bat||EV.ceia;$('inst').appendChild(row('Organistas','__org','org'));$('bat').innerHTML=bt?'<div class="box-h">'+(EV.ceia?'Santa Ceia':'Batismo')+dtTxt()+'</div>':'';if(bt)(EV.ceia?EXTRA_CEIA.slice(0,2):EXTRA_BAT.slice(0,2)).forEach(function(x){$('bat').appendChild(row(x[0],x[1]))});$('bat').style.display=bt?'block':'none';$('ant').firstElementChild.textContent=EV.ceia?'Data da Santa Ceia anterior':'Data do batismo anterior';$('min').innerHTML='<div class="box-h">Ministério</div>';if(EV.box)(EV.gemb?GEMB:EXTRA.slice(2,9)).forEach(function(x){$('min').appendChild(row(x[0],x[1]))});$('min').style.display=EV.box?'block':'none';$('rec').innerHTML='<div class="box-h">Recitativo</div>';if(EV.rec)REC.forEach(function(x){$('rec').appendChild(row(x[0],x[1]))});$('rec').style.display=EV.rec?'block':'none';$('cant').innerHTML='<div class="box-h">Cantores</div>';if(EV.cant)EXTRA.slice(0,2).forEach(function(x){$('cant').appendChild(row(x[0],x[1]))});$('cant').style.display=EV.cant?'block':'none';$('gem').innerHTML='<div class="box-h">GEM</div>';if(EV.gem)[['Alunos da (Central)','__alun'],['Instrutores da (Central)','__instr']].forEach(function(x){$('gem').appendChild(row(x[0],x[1]))});$('gem').style.display=EV.gem?'block':'none';$('ant').style.display='none';$('pbox').style.display=(EV.bat||EV.ceia)?'block':'none';if(EV.bat||EV.ceia)$('pbox').innerHTML=prevHTML();$('dt2').value=d2v()}
-var tpl=$('open-rel').cloneNode(true);
-var cs=document.createElement('div');cs.className='screen';cs.id='central';
-cs.innerHTML='<div class="top-row"><button class="back-btn" id="back-c" aria-label="Voltar"></button><h2>Central</h2></div><div class="entry-grid" id="grid-c"></div>';
-$('menu').parentNode.insertBefore(cs,$('rel'));
-$('back-c').innerHTML=$('back').innerHTML;
-$('open-rel').onclick=function(){history.pushState({s:'central'},'');show('central')};
-$('back-c').onclick=function(){if(history.state&&history.state.s==='central')history.back();else show('menu')};
-EVS.forEach(function(e){var b=tpl.cloneNode(true);b.removeAttribute('id');b.dataset.ev=e.k;b.querySelector('span').textContent=e.t;$('grid-c').appendChild(b)});
-var ft=document.createElement('div');ft.className='foot';ft.innerHTML='© Copyright RRM/<br><span style="font-size:10px;opacity:.7">v17</span>';$('app').appendChild(ft);
+var tpl=$('open-rel').cloneNode(true);var gridM=$('open-rel').parentNode;gridM.removeChild($('open-rel'));
+EVS.forEach(function(e){var b=tpl.cloneNode(true);b.removeAttribute('id');b.dataset.ev=e.k;b.querySelector('span').textContent=e.t;gridM.appendChild(b)});
+var ft=document.createElement('div');ft.className='foot';ft.innerHTML='© Copyright RRM/2026<br><span style="font-size:10px;opacity:.7">v18</span>';$('app').appendChild(ft);
 document.querySelectorAll('[data-ev]').forEach(function(b){b.onclick=function(){EV=EVS.filter(function(e){return e.k===b.dataset.ev})[0];loadCnt();$('rtitle').textContent=EV.t;build();render();listSv();autoPrev();history.pushState({s:'rel'},'');show('rel')}});
-$('back').onclick=function(){if(history.state&&history.state.s==='rel')history.back();else show('central')};
-window.addEventListener('popstate',function(){if($('rel').classList.contains('on'))show('central');else if($('central').classList.contains('on'))show('menu')});
+$('back').onclick=function(){if(history.state&&history.state.s==='rel')history.back();else show('menu')};
+window.addEventListener('popstate',function(){if($('rel').classList.contains('on'))show('menu')});
 
 var ICO={
 vl:`<path d='M12 2.5V15'/><path d='M9.5 9.5C7 10 7 13 8.5 13.8 6.5 14.8 6.5 19.5 9.5 21c1.5.6 3.5.6 5 0 3-1.5 3-6.2 1-7.2 1.5-.8 1.5-3.8-1-4.3z'/><path d='M10.5 18h3'/>`,
